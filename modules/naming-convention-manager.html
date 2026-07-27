@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TMAX Naming Convention Manager</title>
+<style>
+:root{--navy:#0d1a2b;--navy2:#17324f;--orange:#f47b20;--bg:#eef2f6;--card:#fff;--line:#d7e0e8;--text:#102033;--muted:#64748b;--green:#15803d}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text)}
+header{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:16px 26px;position:sticky;top:0;z-index:20}
+.head{max-width:1500px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:18px}
+.brand{display:flex;align-items:center;gap:14px}.brand img{width:150px;background:#000;border-radius:9px;padding:5px 10px}.brand h1{margin:0;font-size:25px}.brand p{margin:4px 0 0;opacity:.8}
+.back{color:#fff;text-decoration:none;border:1px solid #ffffff38;padding:9px 12px;border-radius:8px;font-weight:800}
+.layout{max-width:1500px;margin:24px auto 80px;padding:0 20px;display:grid;grid-template-columns:250px 1fr;gap:22px}
+nav{background:var(--navy);border-radius:14px;padding:14px;align-self:start;position:sticky;top:100px}nav a{display:block;color:#fff;text-decoration:none;padding:10px 12px;border-radius:8px;margin:3px 0}nav a:hover{background:#ffffff16}
+section{background:#fff;border:1px solid var(--line);border-radius:15px;margin-bottom:18px;box-shadow:0 7px 20px #0f172a0d}
+.section-head{background:var(--navy2);color:#fff;padding:14px 18px;border-radius:14px 14px 0 0;font-weight:900}
+.section-body{padding:20px}.note{background:#fff7ed;border-left:5px solid var(--orange);padding:14px 16px;border-radius:0 10px 10px 0;color:#475569;line-height:1.55;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.field label{display:block;font-size:12px;font-weight:900;margin-bottom:6px}.field input,.field select,.field textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;font:inherit}.field textarea{min-height:90px}
+.full{grid-column:1/-1}.generator{border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px;background:#fbfdff}.generator h3{margin:0 0 12px;color:var(--navy2)}
+.output{display:flex;gap:8px;align-items:center;margin-top:12px}.output input{font-family:Consolas,monospace;font-weight:800;background:#f8fafc}.btn{border:0;border-radius:8px;padding:10px 13px;font-weight:900;cursor:pointer;background:var(--navy);color:#fff}.btn.orange{background:var(--orange)}.btn.light{background:#e2e8f0;color:#102033}
+.tables{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse}th,td{border:1px solid var(--line);padding:9px;text-align:left;vertical-align:top}th{background:var(--orange);color:#fff}td input{width:100%;border:0;background:transparent;font:inherit}
+.folder-tree{font-family:Consolas,monospace;background:#07111f;color:#dbeafe;padding:18px;border-radius:11px;line-height:1.7;white-space:pre-wrap}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.status{font-size:12px;color:var(--green);font-weight:800;margin-left:auto}
+@media(max-width:1050px){.layout{grid-template-columns:1fr}nav{position:static}.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){.grid,.grid.two,.tables{grid-template-columns:1fr}.head{align-items:flex-start;flex-direction:column}}
+@media print{header,nav,.toolbar,.btn{display:none!important}.layout{display:block;margin:0;padding:0}section{box-shadow:none;break-inside:auto}.generator{break-inside:avoid}}
+</style>
+<link rel="stylesheet" href="../assets/typography-print.css">
+<link rel="stylesheet" href="../assets/google-drive-json.css">
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+
+<style id="tmax-global-centering-fix">
+/* Keep all forms, document sections, tables and cover metadata centered */
+main,.main,.content,.document-content{margin-left:auto!important;margin-right:auto!important}
+.section,.hero,.card,.panel,.form-section{margin-left:auto!important;margin-right:auto!important}
+.section-body>form,.section-body>.grid,.section-body>.table-wrap,
+.section-body>table,.section-body>.bep-detail-grid{margin-left:auto!important;margin-right:auto!important}
+.table-wrap{width:100%}
+@media print{
+  html,body{width:100%!important;margin:0!important;padding:0!important}
+  .print-cover-page{
+    box-sizing:border-box!important;
+    width:100%!important;
+    margin:0 auto!important;
+    padding-left:16mm!important;
+    padding-right:16mm!important;
+    align-items:center!important
+  }
+  .print-cover-inner{
+    width:100%!important;
+    max-width:180mm!important;
+    margin:0 auto!important;
+    padding:0!important;
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:center!important;
+    text-align:center!important
+  }
+  .print-cover-meta{
+    width:155mm!important;
+    max-width:100%!important;
+    margin:16mm auto 0!important;
+    justify-self:center!important;
+    align-self:center!important;
+    text-align:left!important
+  }
+  .print-cover-footer{
+    width:calc(100% - 16mm)!important;
+    max-width:180mm!important;
+    margin-left:auto!important;
+    margin-right:auto!important
+  }
+  .layout,main,.main,.content,.document-content{
+    width:100%!important;
+    max-width:190mm!important;
+    margin-left:auto!important;
+    margin-right:auto!important
+  }
+  .section,.hero,.card,.panel,.form-section{
+    width:100%!important;
+    max-width:190mm!important;
+    margin-left:auto!important;
+    margin-right:auto!important
+  }
+  table{margin-left:auto!important;margin-right:auto!important}
+}
+</style>
+
+
+<style id="tmax-professional-page-flow-fix">
+/* Screen layout */
+.section-body p,
+.section-body li,
+.section-body .intent,
+.section-body .note,
+.section-body .bep-guidance,
+.section-body .eir-source-note {
+  line-height:1.58 !important;
+  margin-top:0;
+  margin-bottom:10px;
+  overflow-wrap:anywhere;
+  word-break:normal;
+  hyphens:none;
+}
+.section,
+.card,
+.panel,
+.hero,
+.bep-subsection,
+.generator,
+.naming-standard-panel,
+.eir-source-note,
+.bep-guidance {
+  overflow:visible !important;
+}
+textarea,input,select {
+  max-width:100%;
+}
+.table-wrap {
+  overflow-x:auto;
+  overflow-y:visible;
+}
+table {
+  table-layout:auto;
+}
+th,td {
+  overflow-wrap:anywhere;
+  word-break:normal;
+  hyphens:none;
+}
+
+/* Print optimization */
+@page {
+  size:A4 portrait;
+  margin:10mm 9mm 12mm 9mm;
+}
+@media print {
+  html,body {
+    width:100% !important;
+    min-height:auto !important;
+    margin:0 !important;
+    padding:0 !important;
+    overflow:visible !important;
+    background:#fff !important;
+  }
+
+  body {
+    font-size:9.2pt !important;
+    line-height:1.38 !important;
+    print-color-adjust:exact;
+    -webkit-print-color-adjust:exact;
+  }
+
+  header,nav,.sidebar,.toolbar,.screen-only,
+  .tmax-eir-link-panel,.user-session-bar,.autosave-status,
+  .drive-panel,.typography-toolbar,.plot-toolbar {
+    display:none !important;
+  }
+
+  .layout,main,.main,.content,.document-content,.wrap,.container {
+    display:block !important;
+    width:100% !important;
+    max-width:none !important;
+    margin:0 auto !important;
+    padding:0 !important;
+    overflow:visible !important;
+  }
+
+  .section,.card,.panel,.hero,.form-section,.bep-subsection,.generator {
+    width:100% !important;
+    max-width:none !important;
+    margin:0 0 5mm !important;
+    padding:0 !important;
+    border-radius:2mm !important;
+    box-shadow:none !important;
+    overflow:visible !important;
+    break-inside:auto !important;
+    page-break-inside:auto !important;
+  }
+
+  .section-head {
+    padding:3mm 4mm !important;
+    margin:0 !important;
+    break-after:avoid-page !important;
+    page-break-after:avoid !important;
+    font-size:11pt !important;
+  }
+
+  .section-body {
+    padding:4mm !important;
+    overflow:visible !important;
+  }
+
+  .hero {
+    padding:5mm !important;
+    break-inside:avoid-page !important;
+    page-break-inside:avoid !important;
+  }
+
+  .grid,.bep-detail-grid,.bep-detail-grid.three {
+    display:grid !important;
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+    gap:3mm 6mm !important;
+    width:100% !important;
+  }
+
+  .field {
+    min-width:0 !important;
+    break-inside:avoid-page !important;
+    page-break-inside:avoid !important;
+    margin:0 !important;
+  }
+
+  .field label {
+    display:block !important;
+    margin:0 0 1mm !important;
+    font-size:8.4pt !important;
+    line-height:1.2 !important;
+  }
+
+  input,select,textarea {
+    width:100% !important;
+    min-height:auto !important;
+    height:auto !important;
+    padding:0 !important;
+    margin:0 !important;
+    border:0 !important;
+    background:transparent !important;
+    color:#000 !important;
+    font:inherit !important;
+    line-height:1.35 !important;
+    overflow:visible !important;
+    white-space:pre-wrap !important;
+    resize:none !important;
+  }
+
+  textarea {
+    min-height:12mm !important;
+  }
+
+  p,li,.intent,.note,.bep-guidance,.eir-source-note {
+    line-height:1.45 !important;
+    margin:0 0 2.5mm !important;
+    orphans:3;
+    widows:3;
+    break-inside:auto !important;
+    page-break-inside:auto !important;
+  }
+
+  h1,h2,h3,h4 {
+    break-after:avoid-page !important;
+    page-break-after:avoid !important;
+    orphans:3;
+    widows:3;
+  }
+
+  .table-wrap {
+    width:100% !important;
+    overflow:visible !important;
+  }
+
+  table {
+    width:100% !important;
+    max-width:100% !important;
+    border-collapse:collapse !important;
+    table-layout:fixed !important;
+    margin:0 auto !important;
+    font-size:7.8pt !important;
+    break-inside:auto !important;
+    page-break-inside:auto !important;
+  }
+
+  thead {
+    display:table-header-group !important;
+  }
+
+  tfoot {
+    display:table-footer-group !important;
+  }
+
+  tr {
+    break-inside:avoid-page !important;
+    page-break-inside:avoid !important;
+  }
+
+  th,td {
+    padding:2mm !important;
+    vertical-align:top !important;
+    line-height:1.3 !important;
+    overflow-wrap:anywhere !important;
+    word-break:normal !important;
+    hyphens:none !important;
+  }
+
+  .glossary-table {
+    min-width:0 !important;
+    font-size:7.3pt !important;
+  }
+
+  .glossary-table th:nth-child(1){width:15% !important}
+  .glossary-table th:nth-child(2){width:25% !important}
+  .glossary-table th:nth-child(3){width:32% !important}
+  .glossary-table th:nth-child(4){width:28% !important}
+
+  .print-cover-page {
+    width:100% !important;
+    min-height:277mm !important;
+    height:277mm !important;
+    margin:0 auto !important;
+    padding:12mm 14mm !important;
+    display:flex !important;
+    flex-direction:column !important;
+    align-items:center !important;
+    justify-content:flex-start !important;
+    overflow:hidden !important;
+    page-break-after:always !important;
+    break-after:page !important;
+  }
+
+  .print-cover-inner {
+    width:100% !important;
+    max-width:180mm !important;
+    margin:0 auto !important;
+    display:flex !important;
+    flex-direction:column !important;
+    align-items:center !important;
+    text-align:center !important;
+  }
+
+  .print-cover-meta {
+    width:155mm !important;
+    max-width:100% !important;
+    margin:12mm auto 0 !important;
+    align-self:center !important;
+    text-align:left !important;
+  }
+
+  .print-cover-footer {
+    width:100% !important;
+    max-width:180mm !important;
+    margin-top:auto !important;
+    margin-left:auto !important;
+    margin-right:auto !important;
+  }
+
+  /* Remove artificial fixed heights that create large blank areas */
+  [style*="min-height"],
+  [style*="height:"] {
+    max-height:none !important;
+  }
+
+  /* Allow content to naturally consume each page */
+  .section-body,
+  .bep-subsection,
+  .card-body,
+  .panel-body {
+    min-height:0 !important;
+    height:auto !important;
+  }
+
+  /* Keep short blocks together, but allow large blocks to split */
+  .field,
+  .hero,
+  .note,
+  .eir-source-note {
+    break-inside:avoid-page !important;
+  }
+
+  .bep-subsection,
+  .section {
+    break-inside:auto !important;
+  }
+}
+</style>
+
+<link rel="stylesheet" href="../assets/cover-page-one-sheet-fix.css">
+<link rel="stylesheet" href="../assets/cover-page-refined.css">
+<link rel="stylesheet" href="../assets/remove-cover-footer.css">
+<link rel="stylesheet" href="../assets/v4-module-runtime.css">
+</head>
+<body>
+<header><div class="head">
+<div class="brand"><img src="../assets/TMAX_Logo.png" alt="TMAX Logo"><div><h1>Naming Convention Manager</h1><p>Controlled BIM naming codes, generators, and folder standards</p></div></div>
+<a class="back" href="../index.html">Suite Dashboard</a>
+</div></header>
+<div class="layout">
+<nav>
+<a href="#setup">Project Setup</a><a href="#folders">Folder Creation</a><a href="#generators">Name Generators</a>
+<a href="#codes">Code Registers</a><a href="#publish">Publish to EIR / BEP</a>
+</nav>
+<main>
+<section id="setup"><div class="section-head">1. Project Naming Setup</div><div class="section-body">
+<div class="note">Define the controlled project identifiers once. These values feed all generated model, CAD, view, sheet, document, and shared-folder names.</div>
+<div class="grid">
+<div class="field"><label>EIR / CIR Number</label><input id="eirNo" placeholder="13"></div>
+<div class="field"><label>Project Code</label><input id="projectCode" placeholder="GGC"></div>
+<div class="field"><label>Originator</label><input id="originator" value="TMAX"></div>
+<div class="field"><label>Client Code</label><input id="clientCode" placeholder="AGI"></div>
+<div class="field"><label>Project Name</label><input id="projectName"></div>
+<div class="field"><label>Project Stage</label><input id="projectStage" placeholder="DD02"></div>
+<div class="field"><label>Date Code</label><input id="dateCode" placeholder="260603"></div>
+<div class="field"><label>Default Status</label><select id="defaultStatus"></select></div>
+</div>
+<div class="toolbar"><button class="btn orange" onclick="saveNaming()">Save Naming Standard</button><button class="btn light" onclick="loadNaming()">Reload Saved</button><span class="status" id="saveStatus">Ready</span></div>
+</div></section>
+
+<section id="folders"><div class="section-head">2. Folder Creation Guide</div><div class="section-body">
+<div class="note">Before folder creation, confirm the project name, CIR number, client name, and project type. Copy the approved company template, then create the project root folder using the company naming standard.</div>
+<div class="grid two">
+<div>
+<h3>Required authorization information</h3>
+<div class="grid two">
+<div class="field"><label>Project Name Confirmed</label><select id="authProject"><option>Pending</option><option>Confirmed</option></select></div>
+<div class="field"><label>CIR Number Confirmed</label><select id="authCir"><option>Pending</option><option>Confirmed</option></select></div>
+<div class="field"><label>Client Name Confirmed</label><select id="authClient"><option>Pending</option><option>Confirmed</option></select></div>
+<div class="field"><label>Project Type Confirmed</label><select id="authType"><option>Pending</option><option>Confirmed</option></select></div>
+</div>
+</div>
+<div>
+<h3>Standard local-server structure</h3>
+<div class="folder-tree" id="folderTree">CLIENT-PROJECT_NAME
+└── CIR#-DATE-CLIENT-STAGE
+    ├── 00 RESOURCES
+    ├── 01 WIP
+    ├── 02 SHARED
+    ├── 03 PUBLISHED
+    └── 04 ARCHIVED</div>
+</div>
+</div>
+</div></section>
+
+<section id="generators"><div class="section-head">3. Naming Generators</div><div class="section-body">
+<div class="generator"><h3>Models — Information Containers</h3><div class="grid">
+<div class="field"><label>Volume / System</label><select id="modelVolume"></select></div><div class="field"><label>Level</label><select id="modelLevel"></select></div><div class="field"><label>Type</label><select id="modelType"></select></div><div class="field"><label>Role / Discipline</label><select id="modelRole"></select></div><div class="field"><label>Sequence</label><input id="modelSequence" value="00001"></div>
+</div><div class="output"><input id="modelOutput" readonly><button class="btn" onclick="copyValue('modelOutput')">Copy</button></div></div>
+
+<div class="generator"><h3>CAD — Information Containers</h3><div class="grid">
+<div class="field"><label>Volume / System</label><select id="cadVolume"></select></div><div class="field"><label>Level</label><select id="cadLevel"></select></div><div class="field"><label>Type</label><select id="cadType"></select></div><div class="field"><label>Role</label><select id="cadRole"></select></div><div class="field"><label>Sequence</label><input id="cadSequence" value="00001"></div><div class="field full"><label>Description</label><input id="cadDescription" placeholder="GROUND_FLOOR_PLAN"></div>
+</div><div class="output"><input id="cadOutput" readonly><button class="btn" onclick="copyValue('cadOutput')">Copy</button></div></div>
+
+<div class="generator"><h3>Views — Revit / Authoring Software</h3><div class="grid">
+<div class="field"><label>Discipline</label><select id="viewDiscipline"></select></div><div class="field"><label>Purpose</label><input id="viewPurpose" value="COORD"></div><div class="field"><label>Zone / Level</label><select id="viewLevel"></select></div><div class="field"><label>View Type</label><input id="viewType" value="PLAN"></div><div class="field"><label>Identifier / Sheet Number</label><input id="viewIdentifier" value="GA01"></div>
+</div><div class="output"><input id="viewOutput" readonly><button class="btn" onclick="copyValue('viewOutput')">Copy</button></div></div>
+
+<div class="generator"><h3>Sheets — Individual PDF</h3><div class="grid">
+<div class="field"><label>Role</label><select id="sheetRole"></select></div><div class="field"><label>Purpose</label><input id="sheetPurpose" value="DD02"></div><div class="field"><label>Sheet Number</label><input id="sheetNumber" value="A201.0"></div><div class="field"><label>Version</label><input id="sheetVersion" value="V001"></div><div class="field full"><label>Description</label><input id="sheetDescription" value="2ND_FLOOR_PLAN"></div>
+</div><div class="output"><input id="sheetOutput" readonly><button class="btn" onclick="copyValue('sheetOutput')">Copy</button></div></div>
+
+<div class="generator"><h3>Sheets — Collated File</h3><div class="grid">
+<div class="field"><label>Volume / System</label><select id="collatedVolume"></select></div><div class="field"><label>Level</label><select id="collatedLevel"></select></div><div class="field"><label>Type</label><select id="collatedType"></select></div><div class="field"><label>Role</label><select id="collatedRole"></select></div><div class="field"><label>Purpose</label><input id="collatedPurpose" value="DD02"></div><div class="field"><label>Status</label><select id="collatedStatus"></select></div>
+</div><div class="output"><input id="collatedOutput" readonly><button class="btn" onclick="copyValue('collatedOutput')">Copy</button></div></div>
+
+<div class="generator"><h3>Documents — BEP, MIDP, TIDP and Registers</h3><div class="grid">
+<div class="field"><label>Role</label><select id="docRole"></select></div><div class="field"><label>Type</label><select id="docType"></select></div><div class="field"><label>Status</label><select id="docStatus"></select></div><div class="field"><label>Document Name</label><input id="docName" value="BEP"></div><div class="field"><label>Revision</label><select id="docRevision"></select></div>
+</div><div class="output"><input id="docOutput" readonly><button class="btn" onclick="copyValue('docOutput')">Copy</button></div></div>
+
+<div class="generator"><h3>Shared Folders — Incoming / Outgoing</h3><div class="grid">
+<div class="field"><label>Direction</label><select id="folderDirection"><option>Incoming</option><option>Outgoing</option></select></div><div class="field"><label>Originator</label><input id="folderOriginator" value="AGI"></div><div class="field"><label>Role</label><select id="folderRole"></select></div><div class="field"><label>Status</label><select id="folderStatus"></select></div><div class="field"><label>Purpose</label><input id="folderPurpose" value="DD02"></div><div class="field full"><label>Document Name</label><input id="folderDocument" value="REFERENCES"></div>
+</div><div class="output"><input id="folderOutput" readonly><button class="btn" onclick="copyValue('folderOutput')">Copy</button></div></div>
+</div></section>
+
+<section id="codes"><div class="section-head">4. Controlled Code Registers</div><div class="section-body"><div class="tables" id="codeTables"></div></div></section>
+
+<section id="publish"><div class="section-head">5. Publish Naming Standard to EIR / BEP</div><div class="section-body">
+<div class="note">Publishing creates a controlled naming-standard package used by the EIR, Pre-Appointment BEP, and Post-Appointment BEP. The package is also included in local and Google Drive JSON exports.</div>
+<div class="grid two">
+<div class="field"><label>Naming Standard Summary</label><textarea id="namingSummary" readonly></textarea></div>
+<div class="field"><label>Code Register Summary</label><textarea id="codeSummary" readonly></textarea></div>
+</div>
+<div class="toolbar"><button class="btn orange" onclick="publishNaming()">Publish to EIR / BEP</button><button class="btn" onclick="window.print()">Print Naming Guide</button></div>
+</div></section>
+</main></div>
+
+<script>
+const KEY="tmaxNamingStandardV1";
+const CODES={
+ sequence:[["00001","Model 1"],["00002","Model 2"],["00003","Model 3"],["00004","Model 4"],["00005","Model 5"]],
+ volume:[["ZZ","Entire project"],["XX","Not applicable"],["B01","Building 1"],["B02","Building 2"],["Z01","Zone 1"],["Z02","Zone 2"],["N01","North Wing"],["S01","South Wing"],["RES","Residential"],["CND","Condo"],["COMM","Commercial"],["RET","Retail"]],
+ level:[["XX","Not applicable"],["ZZ","Multiple levels"],["0","Ground / Base level"],["1","Level 1"],["2","Level 2"],["3","Level 3"],["B1","Basement 1"],["B2","Basement 2"],["M1","Mezzanine above Level 1"],["M2","Mezzanine above Level 2"],["GF","Ground Floor"]],
+ type:[["DR","Drawing"],["M3","3D Model"],["M2","2D Model"],["SP","Specification"],["RP","Report"],["SH","Schedule"],["RF","Resource File"],["LG","Log"],["FR","Form"],["REC","Record"],["CHECK","Checklist"],["REG","Register"],["CERT","Certificate"]],
+ discipline:[["AR","Architecture"],["ST","Structural"],["ME","Mechanical"],["EE","Electrical"],["PL","Plumbing"],["C","Civil"],["LA","Landscape"],["INT","Interior Design"],["QS","Quantity Surveyor"],["T","Telecommunications"],["X","Multi-disciplinary"],["Z","General"]],
+ bimrole:[["BD","BIM Director"],["BM","BIM Manager"],["BS","BIM Specialist"],["BC","BIM Coordinator"],["DC","Document Controller"],["QC","Quality Control"],["PL","Production Lead"],["BI","BIM Modeler"],["ADMIN","Administrator"],["COO","Chief Operating Officer"]],
+ status:[["S0","Work in Progress"],["S1","Suitable for Coordination"],["S2","Suitable for Information"],["S3","Suitable for Review"],["S4","Suitable for Approval"],["S5","Withdrawn"],["S6","Suitable for PIM Authorization"],["S7","Suitable for AIM Authorization"],["A1-A3","Approved / Accepted"],["B1-B3","Partial Sign-off"]],
+ revision:[["P01","Preliminary Revision 1"],["P02","Preliminary Revision 2"],["P03","Preliminary Revision 3"],["C01","Contractual Revision 1"],["C02","Contractual Revision 2"],["C03","Contractual Revision 3"],["REV01","General Revision 1"],["REV02","General Revision 2"],["REV03","General Revision 3"]]
+};
+const labels={sequence:"Sequence Numbers",volume:"Volume / System Codes",level:"Level / Location Codes",type:"Type Codes",discipline:"Discipline Codes",bimrole:"BIM Role Codes",status:"Status / Suitability Codes",revision:"Revision Codes"};
+function opts(id,data,selected){const el=document.getElementById(id);el.innerHTML=data.map(([c,m])=>`<option value="${c}" ${c===selected?"selected":""}>${c} — ${m}</option>`).join("")}
+function v(id){return (document.getElementById(id)?.value||"").trim()}
+function clean(s){return s.replace(/\s+/g,"_").replace(/[^A-Za-z0-9._-]/g,"").replace(/_+/g,"_")}
+function generate(){
+ modelOutput.value=[v("eirNo"),v("projectCode"),v("originator"),v("modelVolume"),v("modelLevel"),v("modelType"),v("modelRole"),v("modelSequence")].map(clean).join("-");
+ cadOutput.value=[v("eirNo"),v("projectCode"),v("originator"),v("cadVolume"),v("cadLevel"),v("cadType"),v("cadRole"),v("cadSequence"),v("cadDescription")].map(clean).join("-");
+ viewOutput.value=[v("viewDiscipline"),v("viewPurpose"),v("viewLevel"),v("viewType"),v("viewIdentifier")].map(clean).join("-");
+ sheetOutput.value=[v("projectCode"),v("originator"),v("sheetRole"),v("sheetPurpose"),v("sheetNumber"),v("sheetDescription"),v("sheetVersion")].map(clean).join("-");
+ collatedOutput.value=[v("projectCode"),v("originator"),v("collatedVolume"),v("collatedLevel"),v("collatedType"),v("collatedRole"),v("collatedPurpose"),v("collatedStatus")].map(clean).join("-");
+ docOutput.value=[v("eirNo"),v("projectCode"),v("originator"),v("docRole"),v("docType"),v("docStatus"),v("docName"),v("docRevision")].map(clean).join("-");
+ const incoming=[v("dateCode"),v("folderOriginator"),v("projectCode"),v("folderRole"),v("folderPurpose"),v("folderDocument")];
+ const outgoing=[v("dateCode"),v("originator"),v("projectCode"),v("folderRole"),v("folderStatus"),v("folderPurpose")||v("folderDocument")];
+ folderOutput.value=(v("folderDirection")==="Incoming"?incoming:outgoing).map(clean).join("-");
+ folderTree.textContent=`${clean(v("clientCode")||"CLIENT")}-${clean(v("projectName")||"PROJECT_NAME")}\n└── ${clean(v("eirNo")||"CIR#")}-${clean(v("dateCode")||"DATE")}-${clean(v("clientCode")||"CLIENT")}-${clean(v("projectStage")||"STAGE")}\n    ├── 00 RESOURCES\n    ├── 01 WIP\n    ├── 02 SHARED\n    ├── 03 PUBLISHED\n    └── 04 ARCHIVED`;
+ namingSummary.value=`Models: <EIR#>-<Project>-<Originator>-<Volume/System>-<Level>-<Type>-<Role>-<Number>\nCAD: <EIR#>-<Project>-<Originator>-<Volume/System>-<Level>-<Type>-<Role>-<Number>-<Description>\nViews: <Discipline>-<Purpose>-<Zone/Level>-<ViewType>-<Identifier/SheetNumber>\nIndividual PDF: <Project>-<Originator>-<Role>-<Purpose>-<SheetNumber>-<Description>-<Version>\nCollated File: <Project>-<Originator>-<Volume/System>-<Level>-<Type>-<Role>-<Purpose>-<Status>\nDocuments: <EIR#>-<Project>-<Originator>-<Discipline/Role>-<Type>-<Status>-<Document_Name>-<Revision>\nIncoming Folder: <Date>-<Originator>-<Project>-<Discipline/Role>-<Purpose>-<Document_Name>\nOutgoing Folder: <Date>-<Originator>-<Project>-<Discipline/Role>-<Status>-<Purpose/Document_Name>`;
+ codeSummary.value=Object.entries(CODES).map(([k,arr])=>`${labels[k]}: ${arr.map(x=>x[0]).join(", ")}`).join("\n");
+}
+function buildTables(){
+ codeTables.innerHTML=Object.entries(CODES).map(([k,arr])=>`<div class="table-wrap"><h3>${labels[k]}</h3><table><thead><tr><th>Code</th><th>Meaning</th></tr></thead><tbody>${arr.map(([c,m])=>`<tr><td>${c}</td><td>${m}</td></tr>`).join("")}</tbody></table></div>`).join("");
+}
+function init(){
+ opts("defaultStatus",CODES.status,"S0");["modelVolume","cadVolume","collatedVolume"].forEach(id=>opts(id,CODES.volume,"XX"));
+ ["modelLevel","cadLevel","viewLevel","collatedLevel"].forEach(id=>opts(id,CODES.level,"ZZ"));
+ ["modelType","cadType","collatedType","docType"].forEach(id=>opts(id,CODES.type,id==="docType"?"RF":id==="collatedType"?"DR":"M3"));
+ ["modelRole","cadRole","viewDiscipline","sheetRole","collatedRole","folderRole"].forEach(id=>opts(id,CODES.discipline,"AR"));
+ opts("docRole",CODES.bimrole,"BM");["collatedStatus","docStatus","folderStatus"].forEach(id=>opts(id,CODES.status,id==="docStatus"?"S4":"S0"));opts("docRevision",CODES.revision,"C01");
+ buildTables();loadNaming();generate();
+ tmaxPerf.register(generate);document.addEventListener("change",generate);
+}
+function collect(){return {eirNo:v("eirNo"),projectCode:v("projectCode"),originator:v("originator"),clientCode:v("clientCode"),projectName:v("projectName"),projectStage:v("projectStage"),dateCode:v("dateCode"),defaultStatus:v("defaultStatus"),folderAuthorization:{project:v("authProject"),cir:v("authCir"),client:v("authClient"),type:v("authType")},formats:namingSummary.value,codes:CODES,examples:{model:modelOutput.value,cad:cadOutput.value,view:viewOutput.value,sheet:sheetOutput.value,collated:collatedOutput.value,document:docOutput.value,folder:folderOutput.value,rootFolder:folderTree.textContent},updatedAt:new Date().toISOString()}}
+function saveNaming(){localStorage.setItem(KEY,JSON.stringify(collect()));saveStatus.textContent="Saved "+new Date().toLocaleString()}
+function loadNaming(){try{const d=JSON.parse(localStorage.getItem(KEY)||"{}");["eirNo","projectCode","originator","clientCode","projectName","projectStage","dateCode","defaultStatus"].forEach(id=>{if(d[id]!==undefined&&document.getElementById(id))document.getElementById(id).value=d[id]});if(d.folderAuthorization){authProject.value=d.folderAuthorization.project||"Pending";authCir.value=d.folderAuthorization.cir||"Pending";authClient.value=d.folderAuthorization.client||"Pending";authType.value=d.folderAuthorization.type||"Pending"}}catch(e){}generate()}
+function publishNaming(){saveNaming();localStorage.setItem("tmaxEirNamingRequirementsV1",JSON.stringify(collect()));saveStatus.textContent="Published to EIR / BEP";alert("Naming standard published to the EIR, Pre-BEP, and Post-BEP.")}
+function copyValue(id){navigator.clipboard.writeText(document.getElementById(id).value);saveStatus.textContent="Copied"}
+document.addEventListener("DOMContentLoaded",init);
+</script>
+<script src="../assets/google-drive-json.js"></script>
+
+<script id="tmax-print-flow-helper">
+(function(){
+  function expandTextareas(){
+    document.querySelectorAll("textarea").forEach(el=>{
+      el.style.height="auto";
+      el.style.height=Math.max(el.scrollHeight,32)+"px";
+    });
+  }
+  window.addEventListener("beforeprint",expandTextareas);
+  window.addEventListener("afterprint",()=>setTimeout(expandTextareas,100));
+  document.addEventListener("input",e=>{
+    if(e.target && e.target.tagName==="TEXTAREA"){
+      e.target.style.height="auto";
+      e.target.style.height=Math.max(e.target.scrollHeight,32)+"px";
+    }
+  },true);
+  document.addEventListener("DOMContentLoaded",()=>{
+    setTimeout(expandTextareas,250);
+    setTimeout(expandTextareas,900);
+  });
+})();
+</script>
+<script src="../assets/v4-module-runtime.js"></script>
+<script src="../assets/portrait-report-engine.js"></script>
+<script src="../assets/v6-remove-row-fix.js"></script>
+</body>
+</html>

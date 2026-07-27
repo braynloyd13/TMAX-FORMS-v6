@@ -1,0 +1,87 @@
+
+/* Global print word-wrapping and table-width fix */
+@media print{
+  /* Prevent words from breaking letter-by-letter */
+  th,td,
+  th *,td *,
+  .field,.field *,
+  .section-body,.section-body *,
+  .print-cover-page,.print-cover-page *{
+    word-break:normal!important;
+    overflow-wrap:break-word!important;
+    hyphens:none!important;
+    white-space:normal!important;
+  }
+
+  /* Preserve codes, document numbers, dates, and short identifiers */
+  code,
+  .document-number,
+  .revision-number,
+  .status-value,
+  input[type="date"],
+  input[type="number"],
+  td input,
+  td select{
+    word-break:keep-all!important;
+    overflow-wrap:normal!important;
+    white-space:normal!important;
+  }
+
+  /* Improve print table sizing */
+  table{
+    width:100%!important;
+    max-width:100%!important;
+    min-width:0!important;
+    table-layout:auto!important;
+  }
+
+  th,td{
+    min-width:18mm!important;
+    max-width:none!important;
+    padding:2.2mm 2.5mm!important;
+    vertical-align:top!important;
+    line-height:1.25!important;
+  }
+
+  /* Avoid extremely narrow frozen columns in print */
+  .freeze-1,.freeze-2,.freeze-3,
+  [class*="freeze-"],
+  [class*="col-"]{
+    min-width:22mm!important;
+    width:auto!important;
+    max-width:none!important;
+  }
+
+  /* Keep descriptive columns wider */
+  th:nth-child(2),td:nth-child(2),
+  th:nth-child(3),td:nth-child(3),
+  th:nth-child(4),td:nth-child(4){
+    min-width:28mm!important;
+  }
+
+  textarea,
+  td textarea{
+    width:100%!important;
+    min-width:25mm!important;
+    white-space:pre-wrap!important;
+    word-break:normal!important;
+    overflow-wrap:break-word!important;
+  }
+
+  input,select{
+    width:100%!important;
+    min-width:0!important;
+  }
+
+  /* Slightly reduce table text only when printing */
+  table,
+  th,td,
+  td input,td select,td textarea{
+    font-size:9pt!important;
+  }
+
+  /* Make very wide registers usable on landscape paper */
+  body.print-landscape table{
+    font-size:8.5pt!important;
+  }
+}

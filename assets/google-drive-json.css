@@ -1,0 +1,47 @@
+
+/* Local JSON import and export toolbar */
+.tmax-json-toolbar{
+  position:fixed;
+  left:16px;
+  bottom:16px;
+  z-index:19000;
+  display:flex;
+  align-items:center;
+  gap:9px;
+  padding:9px 11px;
+  border:1px solid #d8e0e8;
+  border-radius:12px;
+  background:#fff;
+  box-shadow:0 10px 28px rgba(15,23,42,.20);
+  font:700 12px Arial,sans-serif;
+  color:#17324f
+}
+.tmax-json-toolbar button{
+  border:0;
+  border-radius:8px;
+  padding:10px 14px;
+  font-weight:800;
+  cursor:pointer
+}
+.tmax-json-toolbar .json-import{
+  background:#17324f;
+  color:#fff
+}
+.tmax-json-toolbar .json-export{
+  background:#f47b20;
+  color:#fff
+}
+.tmax-json-toolbar button:hover{filter:brightness(.94)}
+.tmax-json-status{min-width:0;color:#64748b}
+.tmax-json-status.ok{color:#15803d}
+.tmax-json-status.err{color:#b91c1c}
+.tmax-json-status.busy{color:#b45309}
+@media(max-width:680px){
+  .tmax-json-toolbar{
+    right:16px;
+    left:16px;
+    justify-content:center;
+    flex-wrap:wrap
+  }
+}
+@media print{.tmax-json-toolbar{display:none!important}}

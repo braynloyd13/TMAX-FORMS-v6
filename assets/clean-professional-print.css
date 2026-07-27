@@ -1,0 +1,135 @@
+
+/* Clean professional print output: remove all application-only UI */
+@media print{
+  /* Floating buttons and fixed controls */
+  .plot-fab,
+  .typography-fab,
+  .bulk-column-fab,
+  .project-switcher,
+  .project-chip,
+  .floating-button,
+  .floating-action,
+  .fab,
+  .toast,
+  .notification,
+  .context-menu,
+  .modal,
+  .modal-bg,
+  .overlay,
+  .dialog,
+  .tooltip,
+  [role="dialog"],
+  [role="menu"],
+  [aria-modal="true"],
+  [style*="position:fixed"],
+  [style*="position: fixed"],
+  [style*="position:sticky"][class*="button"],
+  [style*="position: sticky"][class*="button"]{
+    display:none!important;
+  }
+
+  /* Navigation and app chrome */
+  header,
+  nav,
+  aside,
+  .sidebar,
+  .topbar,
+  .navbar,
+  .navigation,
+  .breadcrumb,
+  .app-header,
+  .app-footer,
+  .suite-dashboard-link,
+  .dashboard-link,
+  .home-link,
+  .back-link,
+  a[href="../index.html"],
+  a[href*="index.html"],
+  a[href*="dashboard"],
+  body > a[href]{
+    display:none!important;
+  }
+
+  /* Editing controls */
+  button,
+  .btn,
+  .add,
+  .remove,
+  .delete,
+  .edit,
+  .duplicate,
+  .actions,
+  .action-inner,
+  .toolbar,
+  .table-toolbar,
+  .drawing-toolbar,
+  .filters,
+  .search-bar,
+  input[type="search"],
+  input[type="file"],
+  label:has(input[type="file"]),
+  .import-box,
+  .import-panel,
+  .import-section,
+  .import-zone,
+  .upload-panel,
+  .upload-zone,
+  .drop-zone,
+  .file-upload,
+  .file-picker,
+  .import-report,
+  .pdf-report,
+  .pdf-import-zone,
+  .pdf-import-controls{
+    display:none!important;
+  }
+
+  /* UI helper elements */
+  .small.ui-only,
+  .screen-only,
+  .no-print,
+  .print-hidden,
+  .helper-text,
+  .hint,
+  .status-popup,
+  .active-project-chip{
+    display:none!important;
+  }
+
+  /* Keep only controlled TMAX print components */
+  .print-cover-page,
+  .print-document-header,
+  .print-document-footer,
+  .print-document-watermark{
+    visibility:visible!important;
+  }
+
+  /* Remove visual remnants and blank control spaces */
+  .section-head button,
+  .panel-head button,
+  td:last-child:has(button),
+  th:last-child:has(+ td button){
+    display:none!important;
+  }
+
+  /* Remove action-only table columns where every cell contains buttons */
+  table tr > td:has(> button:only-child),
+  table tr > th:last-child{
+    display:none!important;
+  }
+
+  /* Prevent UI leftovers from reserving page space */
+  [style*="bottom:"],
+  [style*="right:"][style*="z-index"]{
+    margin:0!important;
+  }
+
+  /* Clean document canvas */
+  body,
+  .layout,
+  main,
+  .main{
+    background:#fff!important;
+    box-shadow:none!important;
+  }
+}

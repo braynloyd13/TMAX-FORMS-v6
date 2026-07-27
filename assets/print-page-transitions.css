@@ -1,0 +1,127 @@
+
+/* Professional print page-transition and section-break rules */
+@media print{
+  html,body{
+    orphans:3!important;
+    widows:3!important;
+  }
+
+  /* Keep section title attached to its first content block */
+  .section-head,
+  .panel > h2,
+  .panel > h3,
+  h1,h2,h3,h4{
+    break-after:avoid-page!important;
+    page-break-after:avoid!important;
+  }
+
+  .section-head + .section-body,
+  h2 + *,
+  h3 + *,
+  h4 + *{
+    break-before:avoid-page!important;
+    page-break-before:avoid!important;
+  }
+
+  /* Small sections should remain together where possible */
+  .section.print-keep-together,
+  .panel.print-keep-together,
+  .subcard.print-keep-together,
+  .reference-card.print-keep-together{
+    break-inside:avoid-page!important;
+    page-break-inside:avoid!important;
+  }
+
+  /* Larger sections may split, but never between heading and first block */
+  .section.print-can-split,
+  .panel.print-can-split{
+    break-inside:auto!important;
+    page-break-inside:auto!important;
+  }
+
+  .section.print-can-split > .section-body > :first-child,
+  .panel.print-can-split > :first-child{
+    break-before:avoid-page!important;
+  }
+
+  /* Better row transitions */
+  table{
+    break-inside:auto!important;
+    page-break-inside:auto!important;
+  }
+
+  thead{
+    display:table-header-group!important;
+  }
+
+  tbody{
+    display:table-row-group!important;
+  }
+
+  tr{
+    break-inside:avoid-page!important;
+    page-break-inside:avoid!important;
+  }
+
+  /* Do not leave an empty heading at page bottom */
+  .section-head{
+    min-height:10mm!important;
+  }
+
+  /* Avoid splitting compact field grids awkwardly */
+  .grid > .field,
+  .form-grid > .field,
+  .check,
+  .checkbox-item,
+  .check-item{
+    break-inside:avoid-page!important;
+    page-break-inside:avoid!important;
+  }
+
+  /* Project detail blocks should start cleanly */
+  #projectDetails,
+  #project,
+  #control,
+  .project-details-section{
+    break-before:auto!important;
+  }
+
+  /* Explicit class for sections that should start on a new page */
+  .print-new-page{
+    break-before:page!important;
+    page-break-before:always!important;
+  }
+
+  /* Prevent headers/footers from covering document content */
+  body.plot-show-header .layout,
+  body.plot-show-header main,
+  body.plot-show-header .main{
+    padding-top:16mm!important;
+  }
+
+  body.plot-show-footer .layout,
+  body.plot-show-footer main,
+  body.plot-show-footer .main{
+    padding-bottom:14mm!important;
+  }
+
+  /* Make first content page begin below the controlled header */
+  .print-cover-page + header + .layout,
+  .print-cover-page + .layout,
+  .print-cover-page ~ .layout{
+    break-before:page!important;
+    page-break-before:always!important;
+  }
+
+  /* Remove awkward blank gaps from screen margins */
+  .section,
+  .panel{
+    margin-top:0!important;
+  }
+
+  /* Better spacing between pages */
+  .section + .section,
+  .panel + .panel{
+    margin-top:5mm!important;
+  }
+}

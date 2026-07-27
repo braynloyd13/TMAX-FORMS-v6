@@ -1,0 +1,159 @@
+
+/* Complete print-content fix */
+@media print{
+  html,body{
+    width:auto!important;
+    height:auto!important;
+    overflow:visible!important;
+    background:#fff!important;
+  }
+
+  /* Never crop sections or tables */
+  .layout,.main,main,.section,.section-body,.panel,.card,.subcard,
+  .accordion,.accordion-body,.reference-card,.table-wrap,
+  .midp-table-wrap,.drawing-table-wrap,.import-panel,.pdf-report{
+    width:auto!important;
+    max-width:none!important;
+    max-height:none!important;
+    height:auto!important;
+    overflow:visible!important;
+    position:static!important;
+    transform:none!important;
+    clip:auto!important;
+    clip-path:none!important;
+  }
+
+  /* Expand collapsed/hidden document content */
+  .accordion-body,
+  .collapse,
+  .collapsible-content,
+  details,
+  details[open],
+  [hidden].print-expand,
+  .print-expand{
+    display:block!important;
+    visibility:visible!important;
+    height:auto!important;
+    max-height:none!important;
+    overflow:visible!important;
+  }
+
+  /* Reset sticky/frozen table positions */
+  table{
+    width:100%!important;
+    min-width:0!important;
+    max-width:100%!important;
+    table-layout:auto!important;
+    border-collapse:collapse!important;
+    page-break-inside:auto!important;
+  }
+
+  thead{
+    display:table-header-group!important;
+  }
+
+  tfoot{
+    display:table-footer-group!important;
+  }
+
+  tr{
+    page-break-inside:avoid!important;
+    break-inside:avoid!important;
+    page-break-after:auto!important;
+  }
+
+  th,td,
+  .freeze-1,.freeze-2,.freeze-3,
+  [class*="freeze-"]{
+    position:static!important;
+    left:auto!important;
+    right:auto!important;
+    top:auto!important;
+    z-index:auto!important;
+    white-space:normal!important;
+    word-break:break-word!important;
+    overflow-wrap:anywhere!important;
+  }
+
+  /* Print every row, even when filtered on screen */
+  tbody tr{
+    display:table-row!important;
+    visibility:visible!important;
+  }
+
+  /* Ensure values inside form controls remain visible */
+  input,select,textarea{
+    color:#000!important;
+    background:#fff!important;
+    opacity:1!important;
+    -webkit-text-fill-color:#000!important;
+    box-shadow:none!important;
+    overflow:visible!important;
+    text-overflow:clip!important;
+  }
+
+  input:not([type="checkbox"]):not([type="radio"]),
+  select{
+    min-height:7mm!important;
+    height:auto!important;
+    white-space:normal!important;
+  }
+
+  textarea{
+    min-height:12mm!important;
+    height:auto!important;
+    max-height:none!important;
+    resize:none!important;
+    white-space:pre-wrap!important;
+    overflow:visible!important;
+  }
+
+  input[type="checkbox"],input[type="radio"]{
+    -webkit-appearance:auto!important;
+    appearance:auto!important;
+    opacity:1!important;
+  }
+
+  /* Keep section headings with their content */
+  .section-head,h1,h2,h3,h4{
+    page-break-after:avoid!important;
+    break-after:avoid-page!important;
+  }
+
+  /* Hide UI-only controls */
+  .filters,.table-toolbar input[type="search"],
+  .add,.remove,.btn:not(.print-keep),
+  button,.actions,.sidebar,header,
+  .bulk-column-fab,.bulk-column-overlay,
+  .typography-fab,.typography-overlay,
+  .project-toolbar,.project-card-actions,
+  .import-actions,.drawing-toolbar,
+  body>a[href*="index.html"],
+  [style*="position:fixed"][href]{
+    display:none!important;
+  }
+
+  /* Keep printable cover first, then all document content */
+  .print-cover-page{
+    display:flex!important;
+    page-break-after:always!important;
+    break-after:page!important;
+  }
+
+  /* Avoid accidental page omission caused by zoom */
+  body>.layout,main,.main{
+    zoom:1!important;
+  }
+
+  /* Better multi-page splitting */
+  .section,.panel,.subcard,.reference-card{
+    page-break-inside:auto!important;
+    break-inside:auto!important;
+  }
+
+  img,svg,canvas{
+    max-width:100%!important;
+    height:auto!important;
+    page-break-inside:avoid!important;
+  }
+}

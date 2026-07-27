@@ -1,0 +1,18 @@
+
+/* v4 module runtime: reduce rendering and isolate expensive sections */
+@media screen {
+  html { scroll-behavior: auto !important; }
+  body { contain: style; }
+  .section, .panel, .card, .bep-subsection, .generator, .form-section {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 460px;
+  }
+  textarea { resize: vertical; }
+  * { animation-duration: 0s !important; transition-duration: 0s !important; }
+}
+@media print {
+  .section, .panel, .card, .bep-subsection, .generator, .form-section {
+    content-visibility: visible !important;
+    contain: none !important;
+  }
+}

@@ -1,0 +1,15 @@
+TMAX BIM Suite – Refined Lightweight Cover
+
+The orange top bar was removed, the blue side bar was shortened to stop above
+the footer, and the footer was realigned inside the printable page.
+
+Chrome / Microsoft Edge print settings:
+- Paper: A4
+- Scale: 100%
+- Margins: Default or None
+- Headers and footers: OFF
+- Background graphics: ON
+
+The date, document title, local file path, and page count shown at the extreme
+top and bottom are browser-generated headers and footers. They can only be
+removed by turning off 'Headers and footers' in the browser print dialog.

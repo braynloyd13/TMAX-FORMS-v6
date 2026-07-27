@@ -1,0 +1,156 @@
+
+/* Modern suite-wide checkbox and toggle-card styling */
+:root{
+  --check-size:18px;
+  --check-accent:#2563eb;
+  --check-border:#94a3b8;
+  --check-bg:#ffffff;
+  --check-selected-bg:#eff6ff;
+  --check-selected-border:#60a5fa;
+}
+
+input[type="checkbox"],
+input[type="radio"]{
+  width:var(--check-size)!important;
+  height:var(--check-size)!important;
+  min-width:var(--check-size)!important;
+  min-height:var(--check-size)!important;
+  max-width:var(--check-size)!important;
+  max-height:var(--check-size)!important;
+  margin:0!important;
+  padding:0!important;
+  flex:0 0 var(--check-size)!important;
+  vertical-align:middle!important;
+  accent-color:var(--check-accent)!important;
+  cursor:pointer!important;
+  box-shadow:none!important;
+}
+
+/* Common checkbox-card containers */
+.check,
+.check-item,
+.checkbox-item,
+.option-card,
+.toggle-card,
+.check-grid label,
+.checklist label{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  gap:10px!important;
+  min-height:42px!important;
+  padding:10px 12px!important;
+  border:1px solid #d7e0e8!important;
+  border-radius:10px!important;
+  background:#fff!important;
+  line-height:1.35!important;
+  text-align:left!important;
+  cursor:pointer!important;
+  transition:border-color .15s ease,background .15s ease,box-shadow .15s ease!important;
+}
+
+/* Prevent labels from pushing checkbox far away from the text */
+.check span,
+.check-item span,
+.checkbox-item span,
+.option-card span,
+.toggle-card span,
+.check-grid label span,
+.checklist label span{
+  flex:1 1 auto!important;
+  text-align:left!important;
+  margin:0!important;
+}
+
+/* Selected card appearance */
+.check:has(input:checked),
+.check-item:has(input:checked),
+.checkbox-item:has(input:checked),
+.option-card:has(input:checked),
+.toggle-card:has(input:checked),
+.check-grid label:has(input:checked),
+.checklist label:has(input:checked){
+  border-color:var(--check-selected-border)!important;
+  background:var(--check-selected-bg)!important;
+  box-shadow:0 0 0 2px rgba(37,99,235,.08)!important;
+}
+
+/* Hover state */
+.check:hover,
+.check-item:hover,
+.checkbox-item:hover,
+.option-card:hover,
+.toggle-card:hover,
+.check-grid label:hover,
+.checklist label:hover{
+  border-color:#93c5fd!important;
+}
+
+/* Improve BIM Uses and other checkbox grids */
+.check-grid,
+.checkbox-grid,
+.checklist-grid{
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr))!important;
+  gap:10px!important;
+}
+
+/* Fallback for checkbox labels without dedicated classes */
+label:has(> input[type="checkbox"]),
+label:has(> input[type="radio"]){
+  align-items:center!important;
+}
+
+/* Keep checkbox and text together in tables */
+td label:has(input[type="checkbox"]),
+td label:has(input[type="radio"]){
+  display:inline-flex!important;
+  gap:7px!important;
+  min-height:auto!important;
+  padding:0!important;
+  border:0!important;
+  background:transparent!important;
+}
+
+/* Print-friendly checkbox appearance */
+@media print{
+  input[type="checkbox"],
+  input[type="radio"]{
+    width:4mm!important;
+    height:4mm!important;
+    min-width:4mm!important;
+    min-height:4mm!important;
+    max-width:4mm!important;
+    max-height:4mm!important;
+    accent-color:#000!important;
+    -webkit-print-color-adjust:exact!important;
+    print-color-adjust:exact!important;
+  }
+
+  .check,
+  .check-item,
+  .checkbox-item,
+  .option-card,
+  .toggle-card,
+  .check-grid label,
+  .checklist label{
+    min-height:9mm!important;
+    padding:2.2mm 2.8mm!important;
+    gap:2.5mm!important;
+    border:1px solid #94a3b8!important;
+    background:#fff!important;
+    box-shadow:none!important;
+    break-inside:avoid!important;
+    page-break-inside:avoid!important;
+  }
+
+  .check:has(input:checked),
+  .check-item:has(input:checked),
+  .checkbox-item:has(input:checked),
+  .option-card:has(input:checked),
+  .toggle-card:has(input:checked),
+  .check-grid label:has(input:checked),
+  .checklist label:has(input:checked){
+    background:#f1f5f9!important;
+    border-color:#475569!important;
+  }
+}

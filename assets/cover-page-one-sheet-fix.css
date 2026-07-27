@@ -1,0 +1,187 @@
+
+/* TMAX lightweight cover-page correction */
+@media screen {
+  * {
+    animation-duration: 0s !important;
+    transition-duration: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 8mm 8mm 8mm 8mm;
+  }
+
+  html, body {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #fff !important;
+  }
+
+  .print-cover-page,
+  .cover-page,
+  .document-cover {
+    box-sizing: border-box !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    align-items: center !important;
+    width: 194mm !important;
+    height: 281mm !important;
+    min-height: 281mm !important;
+    max-height: 281mm !important;
+    margin: 0 auto !important;
+    padding: 7mm 8mm 5mm !important;
+    overflow: hidden !important;
+    break-after: page !important;
+    page-break-after: always !important;
+    break-inside: avoid-page !important;
+    page-break-inside: avoid !important;
+  }
+
+  .print-cover-page::before,
+  .cover-page::before,
+  .document-cover::before {
+    top: 0 !important;
+    bottom: 0 !important;
+  }
+
+  .print-cover-inner,
+  .cover-inner,
+  .cover-content {
+    box-sizing: border-box !important;
+    width: 166mm !important;
+    max-width: 166mm !important;
+    height: 249mm !important;
+    min-height: 249mm !important;
+    max-height: 249mm !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+    overflow: hidden !important;
+  }
+
+  .print-cover-logo,
+  .cover-logo {
+    width: 51mm !important;
+    height: 23mm !important;
+    max-width: 51mm !important;
+    max-height: 23mm !important;
+    object-fit: contain !important;
+    margin: 0 auto 8mm !important;
+    padding: 2.4mm 4mm !important;
+  }
+
+  .print-cover-kicker,
+  .cover-kicker {
+    margin: 0 auto 5mm !important;
+    font-size: 8.5pt !important;
+    line-height: 1.2 !important;
+    letter-spacing: .13em !important;
+    text-align: center !important;
+  }
+
+  .print-cover-title,
+  .cover-title {
+    margin: 0 auto 3mm !important;
+    max-width: 158mm !important;
+    font-size: 22pt !important;
+    line-height: 1.06 !important;
+    text-align: center !important;
+  }
+
+  .print-cover-project,
+  .cover-project {
+    margin: 0 auto 1.5mm !important;
+    font-size: 15pt !important;
+    line-height: 1.08 !important;
+    text-align: center !important;
+  }
+
+  .print-cover-location,
+  .cover-location {
+    min-height: 4mm !important;
+    margin: 0 auto 6mm !important;
+    font-size: 8.5pt !important;
+    line-height: 1.1 !important;
+    text-align: center !important;
+  }
+
+  .print-cover-meta,
+  .cover-meta {
+    box-sizing: border-box !important;
+    display: grid !important;
+    grid-template-columns: 42mm 1fr !important;
+    grid-auto-rows: 10mm !important;
+    width: 146mm !important;
+    max-width: 146mm !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: 90mm !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    align-self: center !important;
+    overflow: hidden !important;
+    break-inside: avoid-page !important;
+    page-break-inside: avoid !important;
+  }
+
+  .print-cover-meta dt,
+  .print-cover-meta dd,
+  .cover-meta dt,
+  .cover-meta dd {
+    box-sizing: border-box !important;
+    min-height: 10mm !important;
+    height: 10mm !important;
+    max-height: 10mm !important;
+    margin: 0 !important;
+    padding: 2.2mm 3.2mm !important;
+    display: flex !important;
+    align-items: center !important;
+    overflow: hidden !important;
+    line-height: 1.12 !important;
+    break-inside: avoid-page !important;
+    page-break-inside: avoid !important;
+  }
+
+  .print-cover-meta dt,
+  .cover-meta dt {
+    font-size: 7.3pt !important;
+  }
+
+  .print-cover-meta dd,
+  .cover-meta dd {
+    font-size: 8.1pt !important;
+  }
+
+  .print-cover-footer,
+  .cover-footer {
+    box-sizing: border-box !important;
+    position: static !important;
+    width: 166mm !important;
+    max-width: 166mm !important;
+    min-height: 10mm !important;
+    margin: auto auto 0 !important;
+    padding-top: 2mm !important;
+    display: flex !important;
+    align-items: flex-end !important;
+    justify-content: space-between !important;
+    gap: 8mm !important;
+    font-size: 6.8pt !important;
+    line-height: 1.15 !important;
+    break-inside: avoid-page !important;
+    page-break-inside: avoid !important;
+  }
+
+  /* Stop generic print rules from overriding the controlled cover height. */
+  .print-cover-page[style*="height"],
+  .print-cover-inner[style*="height"],
+  .print-cover-meta[style*="height"] {
+    max-height: revert !important;
+  }
+}

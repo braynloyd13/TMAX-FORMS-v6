@@ -1,0 +1,43 @@
+
+/* Hide import/upload sections during printing */
+@media print{
+  /* Common import section IDs */
+  #import,
+  #pdfImport,
+  #fileImport,
+  #upload,
+  #dataImport,
+  #eirImport,
+  #tidpImport,
+  #sourceImport,
+
+  /* Common import panel classes */
+  .import-box,
+  .import-panel,
+  .import-section,
+  .import-zone,
+  .pdf-import-zone,
+  .pdf-import-controls,
+  .pdf-report,
+  .import-report,
+  .upload-panel,
+  .upload-zone,
+  .drop-zone,
+  .file-upload,
+  .file-picker,
+
+  /* File inputs and their containing controls */
+  input[type="file"],
+  label:has(input[type="file"]),
+  .field:has(input[type="file"]),
+  .grid:has(input[type="file"]),
+  .import-row,
+  .import-actions,
+
+  /* Sections whose headings indicate import/upload */
+  .section:has(input[type="file"]),
+  .panel:has(input[type="file"]),
+  .card:has(input[type="file"]){
+    display:none!important;
+  }
+}

@@ -1,0 +1,17 @@
+
+/* Remove cover footer block from all cover pages */
+@media print{
+ .print-cover-footer,.cover-footer,
+ .print-cover-footer *, .cover-footer *{
+   display:none!important;
+   visibility:hidden!important;
+ }
+ .print-cover-page::before,
+ .cover-page::before,
+ .document-cover::before{
+   bottom:6mm!important; /* extend blue bar */
+ }
+}
+@media screen{
+ .print-cover-footer,.cover-footer{display:none!important}
+}
